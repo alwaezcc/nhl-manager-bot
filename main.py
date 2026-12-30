@@ -11,7 +11,8 @@ from dotenv import load_dotenv
 # -------------------- CONFIG --------------------
 BASE_DIR = Path(__file__).resolve().parent
 ENV_PATH = BASE_DIR / ".env"
-DB_PATH = BASE_DIR / "ideas.sqlite3"
+# On Railway, an attached volume sets RAILWAY_VOLUME_MOUNT_PATH; locally the DB stays beside main.py.
+DB_PATH = Path(os.getenv("RAILWAY_VOLUME_MOUNT_PATH") or BASE_DIR) / "ideas.sqlite3"
 load_dotenv(ENV_PATH, override=True)
 
 
